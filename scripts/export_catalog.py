@@ -28,7 +28,7 @@ def export_records(records, output_format: str, stream: TextIO) -> None:
         rows.append(row)
     if output_format == "json":
         json.dump(rows, stream, indent=2)
-        stream.write("\\n")
+        stream.write("\n")
         return
     writer = csv.DictWriter(stream, fieldnames=CSV_FIELDS, extrasaction="ignore")
     writer.writeheader()
