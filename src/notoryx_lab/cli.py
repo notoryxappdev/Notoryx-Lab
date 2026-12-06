@@ -74,6 +74,10 @@ def build_parser() -> argparse.ArgumentParser:
     test_validate = subparsers.add_parser("test-validate", help="validate the hardware test registry")
     test_validate.add_argument("registry", nargs="?", type=Path, default=TEST_RUNS_PATH)
 
+    test_export = subparsers.add_parser("test-export", help="export hardware test runs as JSON or CSV")
+    test_export.add_argument("registry", nargs="?", type=Path, default=TEST_RUNS_PATH)
+    test_export.add_argument("--format", choices=("json", "csv"), default="json")
+
     test_list = subparsers.add_parser("test-list", help="list recorded hardware test runs")
     test_list.add_argument("registry", nargs="?", type=Path, default=TEST_RUNS_PATH)
 
@@ -192,6 +196,28 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[FAIL] {error}")
         print(f"Validated {len(runs)} test run(s); {len(errors)} error(s).")
         return 1 if errors else 0
+
+    if args.command == "test-export":
+        import csv
+        import io
+
+        if args.format == "json":
+            print(json.dumps(runs, indent=2))
+        else:
+            columns = (
+                "test_id", "device", "hardware_revision", "firmware", "protocol",
+                "test_case", "status", "tested_at", "region", "frequency_mhz",
+                "power_source", "antenna", "notes",
+            )
+            output = io.StringIO(newline="")
+            writer = csv.DictWriter(output, fieldnames=columns, extrasaction="ignore")
+            writer.writeheader()
+            for run in runs:
+                row = dict(run)
+                row["notes"] = row.get("notes") or ""
+                writer.writerow(row)
+            print(output.getvalue(), end="")
+        return 0
 
     if args.command == "test-list":
         if not runs:
