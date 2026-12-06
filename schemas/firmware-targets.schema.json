@@ -105,7 +105,8 @@
           "additionalProperties": false,
           "required": [
             "source_url",
-            "source_type"
+            "source_type",
+            "observed_at"
           ],
           "properties": {
             "source_url": {
@@ -117,11 +118,15 @@
               "minLength": 1
             },
             "observed_at": {
+              "type": "string",
+              "format": "date"
+            },
+            "source_revision": {
               "type": [
                 "string",
                 "null"
               ],
-              "format": "date"
+              "minLength": 1
             }
           }
         }
