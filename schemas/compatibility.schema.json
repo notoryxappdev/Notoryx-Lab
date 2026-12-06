@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meshmayhem.org/schemas/notoryx-lab-compatibility.schema.json",
+  "title": "NOTORYX LAB compatibility catalog",
+  "description": "Evidence-aware hardware, firmware, protocol, and feature compatibility records.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["device", "firmware", "protocol", "feature", "verification"],
+    "properties": {
+      "device": {"type": "string", "minLength": 1},
+      "hardware_revision": {"type": ["string", "null"]},
+      "firmware": {"type": "string", "minLength": 1},
+      "protocol": {"enum": ["meshcore", "meshtastic", "reticulum", "unknown"]},
+      "feature": {"type": "string", "minLength": 1},
+      "verification": {"enum": ["documented", "reported", "bench-tested", "field-tested", "unknown", "incompatible"]},
+      "evidence": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_url", "source_type"],
+          "properties": {
+            "source_url": {"type": "string", "format": "uri"},
+            "source_type": {"type": "string", "minLength": 1},
+            "observed_at": {"type": ["string", "null"], "format": "date"}
+          }
+        }
+      },
+      "limitations": {"type": "array", "items": {"type": "string"}}
+    },
+    "allOf": [
+      {
+        "if": {"properties": {"verification": {"enum": ["documented", "reported", "bench-tested", "field-tested", "incompatible"]}}},
+        "then": {"required": ["evidence"], "properties": {"evidence": {"minItems": 1}}}
+      }
+    ]
+  }
+}
