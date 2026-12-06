@@ -35,14 +35,23 @@ def audit_firmware_evidence(
         if not isinstance(evidence, list) or not evidence:
             add(target_id, None, "missing_evidence")
             continue
+        seen_urls: set[str] = set()
         for item_index, item in enumerate(evidence, start=1):
             if not isinstance(item, dict):
                 add(target_id, None, "invalid_evidence_item", evidence_index=item_index)
                 continue
             url = item.get("source_url")
             parsed = urlparse(url) if isinstance(url, str) else None
-            if parsed is None or parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            valid_url = parsed is not None and parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+            if not valid_url:
                 add(target_id, url if isinstance(url, str) else None, "invalid_source_url", evidence_index=item_index)
+            elif url in seen_urls:
+                add(target_id, url, "duplicate_source_url", evidence_index=item_index)
+            else:
+                seen_urls.add(url)
+            source_type = item.get("source_type")
+            if not isinstance(source_type, str) or not source_type.strip():
+                add(target_id, url if isinstance(url, str) else None, "missing_source_type", evidence_index=item_index)
             observed_raw = item.get("observed_at")
             if not isinstance(observed_raw, str) or not observed_raw.strip():
                 add(target_id, url, "missing_observed_at", evidence_index=item_index)

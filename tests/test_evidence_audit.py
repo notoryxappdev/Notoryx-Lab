@@ -8,7 +8,7 @@ from notoryx_lab.evidence_audit import audit_firmware_evidence
 def record(observed_at="2026-01-01", source_url="https://docs.example.org/device"):
     return {
         "target_id": "meshcore-board-repeater",
-        "evidence": [{"source_url": source_url, "observed_at": observed_at}],
+        "evidence": [{"source_url": source_url, "source_type": "official_docs", "observed_at": observed_at}],
         "status": "documented",
     }
 
