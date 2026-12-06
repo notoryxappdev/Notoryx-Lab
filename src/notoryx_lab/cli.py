@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from .catalog import validate
+from .firmware_targets import find_firmware_targets, load_firmware_targets, validate_firmware_targets
 from .catalog_io import load_records
 from .query import find
 from .test_runs import (
@@ -50,6 +51,17 @@ def build_parser() -> argparse.ArgumentParser:
     list_parser.add_argument("catalog", nargs="?", type=Path, default=DEFAULT_CATALOG)
     list_parser.add_argument("--protocol")
     list_parser.add_argument("--feature")
+
+
+    firmware_validate = subparsers.add_parser("firmware-validate", help="validate the firmware target matrix")
+    firmware_validate.add_argument("matrix", nargs="?", type=Path, default=Path("data/firmware_targets.json"))
+
+    firmware_list = subparsers.add_parser("firmware-list", help="list protocol-specific firmware targets")
+    firmware_list.add_argument("matrix", nargs="?", type=Path, default=Path("data/firmware_targets.json"))
+    firmware_list.add_argument("--protocol", choices=("meshcore", "meshtastic", "reticulum", "unknown"))
+    firmware_list.add_argument("--role", choices=("mesh_node", "companion_radio", "repeater", "room_server", "sensor", "gateway", "other", "unknown"))
+    firmware_list.add_argument("--status", choices=("documented", "reported", "bench-tested", "field-tested", "unknown", "incompatible"))
+    firmware_list.add_argument("--json", action="store_true", help="emit matching records as JSON")
 
     test_validate = subparsers.add_parser("test-validate", help="validate the hardware test registry")
     test_validate.add_argument("registry", nargs="?", type=Path, default=TEST_RUNS_PATH)
@@ -118,6 +130,31 @@ def main(argv: list[str] | None = None) -> int:
         for record in matches:
             print(f"{record.device} | {record.protocol} | {record.feature} | {record.firmware} | {record.verification.value}")
         print(f"{len(matches)} record(s).")
+        return 0
+
+
+    if args.command in {"firmware-list", "firmware-validate"}:
+        try:
+            firmware_records = load_firmware_targets(args.matrix)
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            print(f"error: could not load firmware matrix {args.matrix}: {exc}", file=sys.stderr)
+            return 2
+        errors = validate_firmware_targets(firmware_records)
+        if errors:
+            for error in errors:
+                print(f"[FAIL] {error}", file=sys.stderr)
+            return 1
+        if args.command == "firmware-validate":
+            print(f"Validated {len(firmware_records)} firmware target(s); 0 error(s).")
+            return 0
+        matches = find_firmware_targets(firmware_records, protocol=args.protocol, role=args.role, status=args.status)
+        if args.json:
+            print(json.dumps(matches, indent=2))
+        else:
+            for record in matches:
+                target = record.get("firmware_target") or "target unspecified"
+                print(f"{record['target_id']} | {record['protocol']} | {record['firmware_role']} | {target} | {record['status']}")
+            print(f"{len(matches)} firmware target(s).")
         return 0
 
     runs = _load_runs(args.registry) if hasattr(args, "registry") else None
