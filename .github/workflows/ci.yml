@@ -13,4 +13,4 @@ jobs:
       - run: ruff check src tests scripts
       - run: pytest
       - run: notoryx-lab validate
-      - run: python scripts/validate_schemas.py
+      - run: python scripts/validate_schemas.py # Includes firmware target matrix validation
