@@ -1,0 +1,12 @@
+[
+  {
+    "device": "example-unverified-board",
+    "hardware_revision": null,
+    "firmware": "not-tested",
+    "protocol": "unknown",
+    "feature": "mesh-radio",
+    "verification": "unknown",
+    "evidence": [],
+    "limitations": ["Placeholder record; not a compatibility claim."]
+  }
+]
