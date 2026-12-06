@@ -20,7 +20,8 @@ NOTORYX LAB records what is documented, what is reported, and what has actually 
 - Evidence validation for source URLs, evidence types, and observation dates.
 - JSON catalog loading and protocol/feature filtering.
 - CLI catalog listing and validation.
-- JSON Schema validation in the automated test suite.
+- JSON Schema validation for compatibility data and hardware test report registries.
+- A documented, repeatable hardware test protocol.
 - GitHub Actions CI.
 
 ## Verification labels
@@ -58,9 +59,11 @@ python -m notoryx_lab validate data/compatibility.json
 
 - `src/notoryx_lab/` — typed models, catalog loading, query helpers, and CLI.
 - `data/compatibility.json` — evidence-backed starter records.
-- `schemas/compatibility.schema.json` — machine-readable JSON Schema.
+- `data/test_runs.json` — structured hardware test registry, currently empty.
+- `schemas/compatibility.schema.json` — compatibility catalog schema.
+- `schemas/test-run.schema.json` — reproducible hardware test report schema.
 - `tests/` — unit, CLI, and schema validation tests.
-- `docs/` — contribution, testing, and catalog methodology.
+- `docs/` — contribution, testing, catalog methodology, and hardware test protocol.
 
 ## Evidence policy
 
@@ -68,8 +71,8 @@ Never label a device compatible solely from a product listing or an assumption t
 
 ## Development status
 
-The catalog now contains three documentation-derived starter records covering RAK4631/Meshtastic, RAK4631/MeshCore Ethernet, and Heltec V3/MeshCore. These are marked `documented`, not bench-tested. No physical hardware has been independently certified by this repository yet.
+The catalog currently contains three documentation-derived starter records covering RAK4631/Meshtastic, RAK4631/MeshCore Ethernet, and Heltec V3/MeshCore. These are marked `documented`, not bench-tested. No physical hardware has been independently certified by this repository yet.
 
-Hardware test capture, a larger device inventory, automated upstream link checks, and compatibility exports remain future work.
+The hardware test registry and schema are ready for real test reports, but the registry is empty. Hardware test capture tooling, a larger device inventory, automated upstream link checks, and compatibility exports remain future work.
 
-See [Contributing](docs/CONTRIBUTING.md), [Testing](docs/TESTING.md), and [Catalog methodology](docs/COMPATIBILITY_CATALOG.md).
+See [Contributing](docs/CONTRIBUTING.md), [Testing](docs/TESTING.md), [Catalog methodology](docs/COMPATIBILITY_CATALOG.md), and [Hardware test protocol](docs/HARDWARE_TEST_PROTOCOL.md).
