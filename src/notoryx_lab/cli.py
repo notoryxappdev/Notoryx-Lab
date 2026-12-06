@@ -10,6 +10,7 @@ from .catalog import validate
 from .evidence_audit import audit_firmware_evidence
 from datetime import date
 from .firmware_targets import find_firmware_targets, load_firmware_targets, validate_firmware_targets
+from .firmware_summary import summarize_firmware_targets
 from .catalog_io import load_records
 from .query import find
 from .test_runs import (
@@ -160,14 +161,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Validated {len(firmware_records)} firmware target(s); 0 error(s).")
             return 0
         if args.command == "firmware-summary":
-            from collections import Counter
-
-            summary = {
-                "total": len(firmware_records),
-                "by_protocol": dict(sorted(Counter(item["protocol"] for item in firmware_records).items())),
-                "by_role": dict(sorted(Counter(item["firmware_role"] for item in firmware_records).items())),
-                "by_status": dict(sorted(Counter(item["status"] for item in firmware_records).items())),
-            }
+            summary = summarize_firmware_targets(firmware_records)
             if args.json:
                 print(json.dumps(summary, indent=2))
             else:
