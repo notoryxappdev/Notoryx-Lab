@@ -1,0 +1,62 @@
+[
+  {
+    "target_id":"meshtastic-rak4631-standard-node",
+    "protocol":"meshtastic",
+    "device":"RAK4631 WisBlock Core Module",
+    "manufacturer":"RAKwireless",
+    "hardware_revision":null,
+    "firmware_role":"mesh_node",
+    "firmware_target":null,
+    "firmware_version":null,
+    "version_policy":"not_pinned_by_source",
+    "interfaces":["Bluetooth LE 5.0"],
+    "status":"documented",
+    "evidence":[{"source_url":"https://meshtastic.org/docs/hardware/devices/","source_type":"official_project_hardware_documentation"}],
+    "limitations":["The official hardware overview lists RAK4631 as a supported Meshtastic device and identifies its nRF52840 MCU and SX1262 radio.","The cited source does not pin a firmware release or expose an exact build target identifier.","This is upstream documentation evidence, not an independent NOTORYX bench test."]
+  },
+  {
+    "target_id":"meshcore-rak4631-repeater-ethernet",
+    "protocol":"meshcore",
+    "device":"RAK4631 WisBlock Ethernet configuration",
+    "manufacturer":"RAKwireless",
+    "hardware_revision":null,
+    "firmware_role":"repeater",
+    "firmware_target":"RAK_4631_repeater_ethernet",
+    "firmware_version":null,
+    "version_policy":"not_pinned_by_source",
+    "interfaces":["Ethernet via RAK13800","TCP port 23 CLI"],
+    "status":"documented",
+    "evidence":[{"source_url":"https://docs.meshcore.io/faq/","source_type":"official_project_documentation"}],
+    "limitations":["Requires RAK4631 WisBlock Core, RAK19007 or RAK19018 base board with an available IO slot, and RAK13800 Ethernet module.","The cited FAQ documents the firmware variant but does not pin a release version.","This is upstream documentation evidence, not an independent NOTORYX bench test."]
+  },
+  {
+    "target_id":"meshcore-rak4631-room-server-ethernet",
+    "protocol":"meshcore",
+    "device":"RAK4631 WisBlock Ethernet configuration",
+    "manufacturer":"RAKwireless",
+    "hardware_revision":null,
+    "firmware_role":"room_server",
+    "firmware_target":"RAK_4631_room_server_ethernet",
+    "firmware_version":null,
+    "version_policy":"not_pinned_by_source",
+    "interfaces":["Ethernet via RAK13800","TCP port 23 CLI"],
+    "status":"documented",
+    "evidence":[{"source_url":"https://docs.meshcore.io/faq/","source_type":"official_project_documentation"}],
+    "limitations":["Requires RAK4631 WisBlock Core, RAK19007 or RAK19018 base board with an available IO slot, and RAK13800 Ethernet module.","The cited FAQ documents the firmware variant but does not pin a release version.","This is upstream documentation evidence, not an independent NOTORYX bench test."]
+  },
+  {
+    "target_id":"meshcore-rak4631-companion-radio-ethernet",
+    "protocol":"meshcore",
+    "device":"RAK4631 WisBlock Ethernet configuration",
+    "manufacturer":"RAKwireless",
+    "hardware_revision":null,
+    "firmware_role":"companion_radio",
+    "firmware_target":"RAK_4631_companion_radio_ethernet",
+    "firmware_version":null,
+    "version_policy":"not_pinned_by_source",
+    "interfaces":["Ethernet via RAK13800","TCP port 5000 companion transport"],
+    "status":"documented",
+    "evidence":[{"source_url":"https://docs.meshcore.io/faq/","source_type":"official_project_documentation"}],
+    "limitations":["Requires RAK4631 WisBlock Core, RAK19007 or RAK19018 base board with an available IO slot, and RAK13800 Ethernet module.","The companion-radio Ethernet variant uses Ethernet instead of BLE as the companion transport.","The cited FAQ documents the firmware variant but does not pin a release version.","This is upstream documentation evidence, not an independent NOTORYX bench test."]
+  }
+]
