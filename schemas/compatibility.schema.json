@@ -11,6 +11,11 @@
     "properties": {
       "device": {"type": "string", "minLength": 1},
       "hardware_revision": {"type": ["string", "null"]},
+      "manufacturer": {"type": ["string", "null"]},
+      "hardware_family": {"type": ["string", "null"]},
+      "mcu": {"type": ["string", "null"]},
+      "radio": {"type": ["string", "null"]},
+      "interfaces": {"type": "array", "items": {"type": "string", "minLength": 1}},
       "firmware": {"type": "string", "minLength": 1},
       "protocol": {"enum": ["meshcore", "meshtastic", "reticulum", "unknown"]},
       "feature": {"type": "string", "minLength": 1},

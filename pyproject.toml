@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+dev = ["pytest>=8.0", "ruff>=0.6", "jsonschema[format]>=4.22"]
 
 [project.scripts]
 notoryx-lab = "notoryx_lab.cli:main"
@@ -28,3 +28,4 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F"]
+ignore = ["E501"]

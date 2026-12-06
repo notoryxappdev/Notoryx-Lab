@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://meshmayhem.org/schemas/notoryx-lab-test-run.schema.json",
+  "title": "NOTORYX LAB hardware test run",
+  "description": "A reproducible record of one hardware, firmware, protocol, and feature test.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["test_id", "device", "firmware", "protocol", "test_case", "status", "steps"],
+    "properties": {
+      "test_id": {"type": "string", "minLength": 1},
+      "device": {"type": "string", "minLength": 1},
+      "hardware_revision": {"type": ["string", "null"]},
+      "firmware": {"type": "string", "minLength": 1},
+      "protocol": {"enum": ["meshcore", "meshtastic", "reticulum", "unknown"]},
+      "test_case": {"type": "string", "minLength": 1},
+      "status": {"enum": ["planned", "in-progress", "pass", "fail", "inconclusive"]},
+      "tested_at": {"type": ["string", "null"], "format": "date"},
+      "region": {"type": ["string", "null"]},
+      "frequency_mhz": {"type": ["number", "null"], "exclusiveMinimum": 0},
+      "power_source": {"type": ["string", "null"]},
+      "antenna": {"type": ["string", "null"]},
+      "setup": {"type": "array", "items": {"type": "string"}},
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "expected", "result"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "expected": {"type": "string"},
+            "observed": {"type": "string"},
+            "result": {"enum": ["pass", "fail", "blocked", "skipped"]}
+          }
+        }
+      },
+      "measurements": {"type": "object", "additionalProperties": {"type": ["number", "string"]}},
+      "evidence": {
+        "type": "array",
+        "items": {"type": "string", "format": "uri"}
+      },
+      "notes": {"type": "string"}
+    },
+    "allOf": [
+      {
+        "if": {"properties": {"status": {"enum": ["pass", "fail", "inconclusive"]}}},
+        "then": {
+          "required": ["tested_at", "evidence"],
+          "properties": {"tested_at": {"type": "string", "format": "date"}, "evidence": {"minItems": 1}}
+        }
+      }
+    ]
+  }
+}
