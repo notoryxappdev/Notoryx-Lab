@@ -1,0 +1,60 @@
+"""Offline audit helpers for firmware evidence freshness and source metadata."""
+from __future__ import annotations
+
+from datetime import date
+from urllib.parse import urlparse
+
+
+def audit_firmware_evidence(
+    records: list[dict],
+    *,
+    as_of: date | None = None,
+    stale_after_days: int = 180,
+) -> list[dict]:
+    """Return evidence issues without changing compatibility or verification status.
+
+    The audit is intentionally offline: it checks metadata and URL shape, not
+    whether a remote server is reachable or whether a source still supports a claim.
+    """
+    if stale_after_days < 0:
+        raise ValueError("stale_after_days must be zero or greater")
+    today = as_of or date.today()
+    findings: list[dict] = []
+
+    def add(target_id: str, source_url: str | None, issue: str, **extra: object) -> None:
+        findings.append({
+            "target_id": target_id,
+            "source_url": source_url,
+            "issue": issue,
+            **extra,
+        })
+
+    for index, record in enumerate(records, start=1):
+        target_id = str(record.get("target_id") or f"record-{index}")
+        evidence = record.get("evidence")
+        if not isinstance(evidence, list) or not evidence:
+            add(target_id, None, "missing_evidence")
+            continue
+        for item_index, item in enumerate(evidence, start=1):
+            if not isinstance(item, dict):
+                add(target_id, None, "invalid_evidence_item", evidence_index=item_index)
+                continue
+            url = item.get("source_url")
+            parsed = urlparse(url) if isinstance(url, str) else None
+            if parsed is None or parsed.scheme not in {"http", "https"} or not parsed.netloc:
+                add(target_id, url if isinstance(url, str) else None, "invalid_source_url", evidence_index=item_index)
+            observed_raw = item.get("observed_at")
+            if not isinstance(observed_raw, str) or not observed_raw.strip():
+                add(target_id, url, "missing_observed_at", evidence_index=item_index)
+                continue
+            try:
+                observed = date.fromisoformat(observed_raw)
+            except ValueError:
+                add(target_id, url, "invalid_observed_at", evidence_index=item_index)
+                continue
+            age_days = (today - observed).days
+            if age_days < 0:
+                add(target_id, url, "future_observed_at", evidence_index=item_index, age_days=age_days)
+            elif age_days > stale_after_days:
+                add(target_id, url, "stale_evidence", evidence_index=item_index, age_days=age_days)
+    return findings
