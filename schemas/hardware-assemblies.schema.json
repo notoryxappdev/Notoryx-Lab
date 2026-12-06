@@ -1,0 +1,22 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://meshmayhem.org/schemas/notoryx-lab-hardware-assemblies.schema.json",
+  "title":"NOTORYX LAB hardware assembly registry",
+  "description":"Evidence-backed physical component assemblies required for a specific protocol and firmware target.",
+  "type":"array",
+  "items":{
+    "type":"object",
+    "additionalProperties":false,
+    "required":["assembly_id","protocol","name","primary_device","components","status","evidence","limitations"],
+    "properties":{
+      "assembly_id":{"type":"string","minLength":1},
+      "protocol":{"enum":["meshcore","meshtastic","reticulum","unknown"]},
+      "name":{"type":"string","minLength":1},
+      "primary_device":{"type":"string","minLength":1},
+      "components":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["role","part"],"properties":{"role":{"type":"string","minLength":1},"part":{"type":"string","minLength":1},"revision":{"type":["string","null"]},"required":{"type":"boolean"},"notes":{"type":"string"}}}},
+      "status":{"enum":["documented","reported","bench-tested","field-tested","unknown","incompatible"]},
+      "evidence":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":false,"required":["source_url","source_type"],"properties":{"source_url":{"type":"string","format":"uri"},"source_type":{"type":"string","minLength":1},"observed_at":{"type":["string","null"],"format":"date"}}}},
+      "limitations":{"type":"array","minItems":1,"items":{"type":"string"}}
+    }
+  }
+}
