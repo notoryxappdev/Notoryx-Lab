@@ -60,8 +60,10 @@ python -m notoryx_lab validate data/compatibility.json
 - `src/notoryx_lab/` — typed models, catalog loading, query helpers, and CLI.
 - `data/compatibility.json` — evidence-backed starter records.
 - `data/test_runs.json` — structured hardware test registry, currently empty.
+- `data/hardware_assemblies.json` — evidence-backed modular hardware assembly registry.
 - `schemas/compatibility.schema.json` — compatibility catalog schema.
 - `schemas/test-run.schema.json` — reproducible hardware test report schema.
+- `schemas/hardware-assemblies.schema.json` — modular hardware assembly schema.
 - `tests/` — unit, CLI, and schema validation tests.
 - `docs/` — contribution, testing, catalog methodology, and hardware test protocol.
 
