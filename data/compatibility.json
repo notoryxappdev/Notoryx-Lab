@@ -1,12 +1,77 @@
 [
   {
-    "device": "example-unverified-board",
+    "device": "RAK4631 WisBlock Core Module",
+    "manufacturer": "RAKwireless",
+    "hardware_family": "WisBlock",
+    "mcu": "Nordic nRF52840",
+    "radio": "Semtech SX1262",
+    "interfaces": ["Bluetooth LE 5.0"],
     "hardware_revision": null,
-    "firmware": "not-tested",
-    "protocol": "unknown",
-    "feature": "mesh-radio",
-    "verification": "unknown",
-    "evidence": [],
-    "limitations": ["Placeholder record; not a compatibility claim."]
+    "firmware": "Meshtastic official firmware (version not pinned by source)",
+    "protocol": "meshtastic",
+    "feature": "Officially listed supported firmware target",
+    "verification": "documented",
+    "evidence": [
+      {
+        "source_url": "https://meshtastic.org/docs/hardware/devices/",
+        "source_type": "official_project_hardware_documentation"
+      }
+    ],
+    "limitations": [
+      "This record documents upstream support status, not an independent NOTORYX bench test.",
+      "RAK4631 is a WisBlock core module; base board, antenna, regional frequency variant, and peripherals must be selected separately."
+    ]
+  },
+  {
+    "device": "RAK4631 WisBlock Ethernet configuration",
+    "manufacturer": "RAKwireless",
+    "hardware_family": "WisBlock",
+    "mcu": "Nordic nRF52840",
+    "radio": "Semtech SX1262",
+    "interfaces": ["Ethernet via RAK13800", "USB/serial", "Bluetooth LE depending on firmware variant"],
+    "hardware_revision": null,
+    "firmware": "MeshCore Ethernet-enabled firmware (version not pinned by source)",
+    "protocol": "meshcore",
+    "feature": "Ethernet support for repeater, room-server, and companion-radio firmware variants",
+    "verification": "documented",
+    "evidence": [
+      {
+        "source_url": "https://docs.meshcore.io/faq/",
+        "source_type": "official_project_documentation"
+      },
+      {
+        "source_url": "https://meshtastic.org/docs/hardware/devices/",
+        "source_type": "official_hardware_specification_for_core_module"
+      }
+    ],
+    "limitations": [
+      "Requires RAK4631 WisBlock Core, RAK19007 or RAK19018 base board with an available IO slot, RAK13800 Ethernet module, Ethernet cable, and DHCP network.",
+      "The cited MeshCore documentation lists Ethernet firmware variants but does not pin a release version.",
+      "This is documented support, not an independent NOTORYX bench test."
+    ]
+  },
+  {
+    "device": "Heltec WiFi LoRa 32 V3",
+    "manufacturer": "Heltec Automation",
+    "hardware_family": "WiFi LoRa 32",
+    "mcu": "Espressif ESP32-S3",
+    "radio": null,
+    "interfaces": ["USB serial", "Bluetooth LE", "Wi-Fi"],
+    "hardware_revision": "V3",
+    "firmware": "MeshCore companion/repeater firmware (version not pinned by source)",
+    "protocol": "meshcore",
+    "feature": "Documented companion firmware variants and ESP32 OTA update procedure",
+    "verification": "documented",
+    "evidence": [
+      {
+        "source_url": "https://docs.meshcore.io/faq/",
+        "source_type": "official_project_documentation"
+      }
+    ],
+    "limitations": [
+      "The cited documentation gives Heltec V3 as an ESP32-based example and describes companion BLE/USB firmware and ESP32 OTA; it does not certify every V3 board revision or every feature.",
+      "The MeshCore documentation notes limited onboard coil-antenna range for Bluetooth on this model.",
+      "Firmware version is not pinned in the cited documentation; confirm the selected target and release in the official flasher before installation."
+    ]
   }
 ]
