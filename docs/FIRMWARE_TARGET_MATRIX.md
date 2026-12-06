@@ -29,3 +29,7 @@ The cited sources do not pin release versions for these entries, so `firmware_ve
 4. Keep versions null when upstream documentation does not pin them.
 5. Do not claim bench or field testing without a dated NOTORYX test report.
 6. Include evidence URLs and limitations for every documented claim.
+
+## Validation
+
+Run `pytest` and `python scripts/validate_schemas.py` to validate the matrix and its JSON Schema. The CLI commands are introduced in the companion firmware CLI pull request.
