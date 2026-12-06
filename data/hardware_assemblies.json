@@ -1,0 +1,30 @@
+[
+  {
+    "assembly_id":"meshtastic-rak19007-rak4631-starter",
+    "protocol":"meshtastic",
+    "name":"RAK Meshtastic Starter Kit configuration",
+    "primary_device":"RAK4631 WisBlock Core Module",
+    "components":[
+      {"role":"core","part":"RAK4631 WisBlock Core Module","revision":null,"required":true,"notes":"nRF52840 MCU and SX1262 radio per official device overview."},
+      {"role":"base_board","part":"RAK19007 WisBlock Base Board","revision":null,"required":true,"notes":"Officially listed as the RAK Meshtastic Starter Kit base board."}
+    ],
+    "status":"documented",
+    "evidence":[{"source_url":"https://meshtastic.org/docs/hardware/devices/","source_type":"official_project_hardware_documentation"}],
+    "limitations":["This records the documented starter-kit pairing only; optional peripherals, antenna, regional frequency variant, enclosure, and power system must be selected separately.","This is documentation evidence, not an independent NOTORYX bench test."]
+  },
+  {
+    "assembly_id":"meshcore-rak4631-rak13800-ethernet",
+    "protocol":"meshcore",
+    "name":"RAK4631 WisBlock Ethernet assembly",
+    "primary_device":"RAK4631 WisBlock Core Module",
+    "components":[
+      {"role":"core","part":"RAK4631 WisBlock Core Module","revision":null,"required":true,"notes":"MeshCore Ethernet firmware target documented for this core."},
+      {"role":"base_board","part":"RAK19007 or RAK19018 WisBlock Base Board","revision":null,"required":true,"notes":"Must provide an available IO slot."},
+      {"role":"ethernet_module","part":"RAK13800 WisBlock Ethernet Module (W5100S)","revision":null,"required":true,"notes":"Connect Ethernet cable to a network with DHCP."},
+      {"role":"network","part":"Ethernet network with DHCP service","revision":null,"required":true,"notes":"Required for automatic IP assignment on boot."}
+    ],
+    "status":"documented",
+    "evidence":[{"source_url":"https://docs.meshcore.io/faq/","source_type":"official_project_documentation"}],
+    "limitations":["The official FAQ describes this assembly for the RAK4631 Ethernet repeater, room-server, and companion-radio firmware variants.","The cited source does not pin exact board revisions or a firmware release version.","This is documentation evidence, not an independent NOTORYX bench test."]
+  }
+]
