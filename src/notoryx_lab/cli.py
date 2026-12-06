@@ -10,6 +10,7 @@ from .catalog import validate
 from .evidence_audit import audit_firmware_evidence
 from datetime import date
 from .firmware_targets import find_firmware_targets, load_firmware_targets, validate_firmware_targets
+from .firmware_summary import summarize_firmware_targets
 from .catalog_io import load_records
 from .query import find
 from .test_runs import (
@@ -63,6 +64,10 @@ def build_parser() -> argparse.ArgumentParser:
     firmware_audit.add_argument("--as-of", help="audit date in YYYY-MM-DD format; defaults to today")
     firmware_audit.add_argument("--stale-after-days", type=int, default=180)
     firmware_audit.add_argument("--json", action="store_true", help="emit findings as JSON")
+
+    firmware_summary = subparsers.add_parser("firmware-summary", help="summarize firmware targets by protocol, role, and evidence status")
+    firmware_summary.add_argument("matrix", nargs="?", type=Path, default=Path("data/firmware_targets.json"))
+    firmware_summary.add_argument("--json", action="store_true", help="emit summary as JSON")
 
     firmware_list = subparsers.add_parser("firmware-list", help="list protocol-specific firmware targets")
     firmware_list.add_argument("matrix", nargs="?", type=Path, default=Path("data/firmware_targets.json"))
@@ -141,7 +146,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
 
-    if args.command in {"firmware-list", "firmware-validate", "firmware-audit"}:
+    if args.command in {"firmware-list", "firmware-validate", "firmware-audit", "firmware-summary"}:
         try:
             firmware_records = load_firmware_targets(args.matrix)
         except (OSError, json.JSONDecodeError, ValueError) as exc:
@@ -154,6 +159,17 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         if args.command == "firmware-validate":
             print(f"Validated {len(firmware_records)} firmware target(s); 0 error(s).")
+            return 0
+        if args.command == "firmware-summary":
+            summary = summarize_firmware_targets(firmware_records)
+            if args.json:
+                print(json.dumps(summary, indent=2))
+            else:
+                print(f"Firmware targets: {summary['total']}")
+                for dimension in ("by_protocol", "by_role", "by_status"):
+                    print(f"{dimension.replace('_', ' ').title()}:")
+                    for key, count in summary[dimension].items():
+                        print(f"  {key}: {count}")
             return 0
         if args.command == "firmware-audit":
             try:
