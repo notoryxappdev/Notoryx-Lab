@@ -46,9 +46,6 @@ python -m pip install -e ".[dev]"
 notoryx-lab validate
 notoryx-lab list
 notoryx-lab list --protocol meshcore
-notoryx-lab firmware-validate
-notoryx-lab firmware-list --protocol meshcore
-notoryx-lab firmware-list --protocol meshtastic --json
 pytest
 ```
 
@@ -60,7 +57,7 @@ python -m notoryx_lab validate data/compatibility.json
 
 ## Repository layout
 
-- `src/notoryx_lab/` — typed models, compatibility and firmware target loading, query helpers, and CLI.
+- `src/notoryx_lab/` — typed models, catalog loading, query helpers, and CLI.
 - `data/compatibility.json` — evidence-backed starter records.
 - `data/test_runs.json` — structured hardware test registry, currently empty.
 - `schemas/compatibility.schema.json` — compatibility catalog schema.
