@@ -31,7 +31,7 @@ def render_text(summary: dict) -> str:
     lines.extend(f"  {key}: {value}" for key, value in summary["by_status"].items())
     lines.append("By protocol:")
     lines.extend(f"  {key}: {value}" for key, value in summary["by_protocol"].items())
-    return "\\n".join(lines) + "\\n"
+    return "\n".join(lines) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
