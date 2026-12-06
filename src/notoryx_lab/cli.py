@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 
 from .catalog import validate
+from .evidence_audit import audit_firmware_evidence
+from datetime import date
 from .firmware_targets import find_firmware_targets, load_firmware_targets, validate_firmware_targets
 from .catalog_io import load_records
 from .query import find
@@ -55,6 +57,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     firmware_validate = subparsers.add_parser("firmware-validate", help="validate the firmware target matrix")
     firmware_validate.add_argument("matrix", nargs="?", type=Path, default=Path("data/firmware_targets.json"))
+
+    firmware_audit = subparsers.add_parser("firmware-audit", help="audit firmware evidence freshness metadata")
+    firmware_audit.add_argument("matrix", nargs="?", type=Path, default=Path("data/firmware_targets.json"))
+    firmware_audit.add_argument("--as-of", help="audit date in YYYY-MM-DD format; defaults to today")
+    firmware_audit.add_argument("--stale-after-days", type=int, default=180)
+    firmware_audit.add_argument("--json", action="store_true", help="emit findings as JSON")
 
     firmware_list = subparsers.add_parser("firmware-list", help="list protocol-specific firmware targets")
     firmware_list.add_argument("matrix", nargs="?", type=Path, default=Path("data/firmware_targets.json"))
@@ -133,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
 
-    if args.command in {"firmware-list", "firmware-validate"}:
+    if args.command in {"firmware-list", "firmware-validate", "firmware-audit"}:
         try:
             firmware_records = load_firmware_targets(args.matrix)
         except (OSError, json.JSONDecodeError, ValueError) as exc:
@@ -147,6 +155,23 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "firmware-validate":
             print(f"Validated {len(firmware_records)} firmware target(s); 0 error(s).")
             return 0
+        if args.command == "firmware-audit":
+            try:
+                audit_date = date.fromisoformat(args.as_of) if args.as_of else date.today()
+                findings = audit_firmware_evidence(
+                    firmware_records, as_of=audit_date, stale_after_days=args.stale_after_days
+                )
+            except ValueError as exc:
+                print(f"error: invalid firmware audit options: {exc}", file=sys.stderr)
+                return 2
+            if args.json:
+                print(json.dumps(findings, indent=2))
+            else:
+                for finding in findings:
+                    age = f" ({finding['age_days']} days)" if "age_days" in finding else ""
+                    print(f"[{finding['issue']}] {finding['target_id']}: {finding.get('source_url') or 'no source URL'}{age}")
+                print(f"Audited {len(firmware_records)} firmware target(s); {len(findings)} finding(s).")
+            return 1 if findings else 0
         matches = find_firmware_targets(firmware_records, protocol=args.protocol, role=args.role, status=args.status)
         if args.json:
             print(json.dumps(matches, indent=2))
