@@ -12,6 +12,7 @@ CHECKS = (
     (ROOT / "data/compatibility.json", ROOT / "schemas/compatibility.schema.json"),
     (ROOT / "data/test_runs.json", ROOT / "schemas/test-run.schema.json"),
     (ROOT / "data/firmware_targets.json", ROOT / "schemas/firmware-targets.schema.json"),
+    (ROOT / "data/hardware_assemblies.json", ROOT / "schemas/hardware-assemblies.schema.json"),
 )
 
 
